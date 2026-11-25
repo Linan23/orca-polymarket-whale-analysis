@@ -723,6 +723,10 @@ def refuse_completed_review_overwrite(
         "rationale",
     )
     for reviewer in reviewers:
+        for stage in ("submitted", "locked"):
+            review = directory / f"{reviewer}.{stage}.csv"
+            if review.exists() or review.is_symlink():
+                raise RuntimeError("Refusing to overwrite a run with a submitted or locked review")
         path = directory / f"{reviewer}.csv"
         if not path.exists():
             continue

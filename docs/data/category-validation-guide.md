@@ -71,6 +71,34 @@ Run the intake command once per submitted review:
 
 The command checks the original template against the sample manifest and verifies membership, unchanged source evidence, and allowed review values. It writes an owner-only `reviewer_a.locked.csv` containing the exact submitted bytes and prints the sample manifest and lock checksums. Retain these checksums for the handoff. The command refuses to replace an existing lock. Sampler regeneration refuses to replace a run with a submitted or locked review.
 
+### Adjudicating and scoring a locked review
+
+Set `RUN_DIR` to the local review directory. Set `REVIEW_A_SHA` and `REVIEW_B_SHA` to the hashes recorded when the two submissions were locked.
+
+```bash
+.venv/bin/python analysis/adjudicate_category_review.py --directory "$RUN_DIR" \
+  --reviewer-a-sha256 "$REVIEW_A_SHA" --reviewer-b-sha256 "$REVIEW_B_SHA"
+```
+
+Give the adjudicator only `adjudication.csv` and the guide. The export includes both reviewers' labels and rationales for each required case. For substantive agreements, the seeded audit count rounds up to the next whole event. Cases involving `insufficient_evidence` are always included and are excluded from that audit denominator.
+
+Enter a final label and rationale for each exported case and save an owner-only copy as `adjudication.submitted.csv`. Freeze it before opening or scoring the prediction reference:
+
+```bash
+.venv/bin/python analysis/adjudicate_category_review.py --directory "$RUN_DIR" \
+  --reviewer-a-sha256 "$REVIEW_A_SHA" --reviewer-b-sha256 "$REVIEW_B_SHA" --freeze
+```
+
+Set `ADJUDICATION_SHA` to the hash printed by the freeze command. Score the frozen reference:
+
+```bash
+.venv/bin/python analysis/score_category_review.py --directory "$RUN_DIR" \
+  --reviewer-a-sha256 "$REVIEW_A_SHA" --reviewer-b-sha256 "$REVIEW_B_SHA" \
+  --adjudication-sha256 "$ADJUDICATION_SHA"
+```
+
+Use the aggregate `category_quality_report.json` and its checksum for independent review. The quality checks are one input to the approval decision. Keep the source frame and its coverage limits in the evidence record.
+
 ## Sampling design
 
 Sampling is without replacement at the event level. The generator must record the population size, selected size, and inclusion probability for every stratum. A sample pseudonym must be stable within one run but unlinkable across runs without the local secret salt.

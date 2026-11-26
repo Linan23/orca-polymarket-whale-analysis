@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import HomepageSummaryCards from "../homepage/HomepageSummaryCards";
 import PolymarketNewsGallery from "../homepage/PolymarketNewsGallery";
 import ResearchAnalyticsSection from "../homepage/ResearchAnalyticsSection";
@@ -24,6 +25,9 @@ export default function HomePage() {
             <a href="/definitions" className="home-secondary-button">
               Learn Terms
             </a>
+            <Link to="/research-coverage" className="home-secondary-button">
+              Research Coverage
+            </Link>
           </div>
         </div>
 

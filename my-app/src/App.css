@@ -3298,6 +3298,7 @@ a {
 
 .home-hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   margin-top: 34px;
 }

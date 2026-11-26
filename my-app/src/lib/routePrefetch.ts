@@ -1,5 +1,6 @@
 export const routeLoaders = {
   "/": () => import("../pages/HomePage"),
+  "/research-coverage": () => import("../pages/ResearchCoveragePage"),
   "/about": () => import("../pages/AboutUsPage"),
   "/definitions": () => import("../pages/DefinitionsPage"),
   "/following": () => import("../pages/FollowingPage"),

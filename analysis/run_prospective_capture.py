@@ -21,7 +21,7 @@ ENTRYPOINT = Path(__file__).resolve()
 REPO = ENTRYPOINT.parents[1]
 RUNS = REPO / "data_platform" / "runtime" / "verified-token-datasets"
 PACKAGED_RECORDER = ENTRYPOINT.with_name("prospective_capture_runtime.py")
-PACKAGE_MANIFEST = ENTRYPOINT.with_name("prospective_capture_package.json")
+PACKAGE_MANIFEST = REPO / "data_platform" / "config" / "prospective_capture_package.json"
 DIGEST = re.compile(r"[0-9a-f]{64}")
 
 

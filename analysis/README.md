@@ -52,3 +52,7 @@ export CATEGORY_VALIDATION_SALT="replace-with-a-local-secret-of-at-least-24-byte
 ```
 
 The sampler uses a repeatable-read, read-only transaction and deterministic stratified selection. Reviewer files contain a run-scoped pseudonym and the public text needed for labelling, but no raw event, contract, slug, or wallet identifiers and no classifier output. The separate local prediction reference remains hidden from reviewers. All files are owner-only and must never be committed, attached to GitHub, or exposed by the dashboard. Sample generation does not approve category-level modelling.
+
+## Prospective price collection
+
+Use the checksum-pinned [collector setup guide](prospective_capture_setup.md) to resume collection from a fresh checkout with the frozen private inputs. See the [prospective exporter guide](prospective_movement_export.md) for operational status and dated split releases.

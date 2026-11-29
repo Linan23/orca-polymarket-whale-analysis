@@ -4671,6 +4671,14 @@ font-weight:700;
   color: #ffffff;
 }
 
+.about-crew-card p {
+  max-width: 34ch;
+  margin: 10px auto 0;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: rgba(255, 255, 255, 0.76);
+}
+
 /* ===== RESPONSIVE ===== */
 
 @media (max-width: 900px) {

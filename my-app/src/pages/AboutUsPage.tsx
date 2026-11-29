@@ -36,7 +36,23 @@ const audiences = [
   },
 ];
 
-const authors = ["Anthony", "Noah", "Uday"];
+const authors = [
+  {
+    name: "Anthony",
+    description:
+      "Leads the project, plans the research and dashboard work, and helps implement the analysis tools and dashboard.",
+  },
+  {
+    name: "Noah",
+    description:
+      "Contributes to the research, helps prepare and review the data, and works on the project presentation.",
+  },
+  {
+    name: "Uday",
+    description:
+      "Helps investigate the research question, works with the data, and contributes to the project presentation.",
+  },
+];
 
 export default function AboutUsPage() {
   return (
@@ -108,9 +124,10 @@ export default function AboutUsPage() {
           </div>
 
           <ul className="about-crew-grid">
-            {authors.map((name) => (
+            {authors.map(({ name, description }) => (
               <li className="about-crew-card" key={name}>
                 <h3>{name}</h3>
+                <p>{description}</p>
               </li>
             ))}
           </ul>

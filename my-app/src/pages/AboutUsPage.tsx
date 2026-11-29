@@ -120,7 +120,6 @@ export default function AboutUsPage() {
         <div className="about-crew-inner">
           <div className="about-panel-header about-crew-header">
             <h2 id="about-crew-title">Aboard our ship</h2>
-            <p>We worked together on the research, analysis, and dashboard.</p>
           </div>
 
           <ul className="about-crew-grid">

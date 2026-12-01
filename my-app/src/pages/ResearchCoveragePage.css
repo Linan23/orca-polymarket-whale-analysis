@@ -1,0 +1,154 @@
+.research-coverage {
+  width: min(100% - 48px, 1080px);
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 88px) 0 60px;
+}
+
+.research-coverage-header,
+.coverage-split-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 24px;
+}
+
+.research-coverage-header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  margin-bottom: 28px;
+}
+
+.research-coverage-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.research-coverage-header button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.research-coverage-header button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.research-coverage-header button:focus-visible {
+  outline: 2px solid #8ec9ff;
+  outline-offset: 4px;
+}
+
+.research-coverage-header p,
+.coverage-split-header p,
+.coverage-feasibility-note,
+.coverage-label-rows {
+  color: #b8c7e2;
+  line-height: 1.55;
+}
+
+.research-coverage-header p,
+.coverage-split-header p {
+  margin: 8px 0 0;
+}
+
+.coverage-split-header h2,
+.research-coverage .status-panel h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.research-coverage .status-panel h2 + p {
+  margin: 8px 0 0;
+}
+
+.coverage-horizon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.coverage-horizon-card {
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.coverage-horizon-card header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.coverage-horizon-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.coverage-floor-met,
+.coverage-floor-short {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.coverage-floor-met {
+  color: #86efac;
+}
+
+.coverage-floor-short {
+  color: #fed7aa;
+}
+
+.coverage-market-count {
+  margin: 20px 0 12px;
+}
+
+.coverage-market-count strong {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.coverage-meter {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: #253759;
+}
+
+.coverage-meter div {
+  height: 100%;
+  border-radius: inherit;
+  background: #7fb6ff;
+}
+
+.coverage-meter span {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #e2ebff;
+}
+
+.coverage-label-rows {
+  margin: 14px 0 0;
+}
+
+.coverage-feasibility-note {
+  margin: 20px 0 0;
+}
+
+@media (max-width: 680px) {
+  .research-coverage {
+    width: min(100% - 32px, 1080px);
+  }
+
+  .coverage-horizon-grid {
+    grid-template-columns: 1fr;
+  }
+}

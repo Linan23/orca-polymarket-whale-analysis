@@ -59,6 +59,46 @@ Use `out_of_scope` for physical sports contests and tournaments, entertainment a
 
 The 10% agreement audit detects systematic shared mistakes without allowing the adjudicator to relabel the entire sample selectively. If the adjudicator changes more than 5% of audited agreements, stop the gate, clarify the guide, and run a newly versioned review rather than silently editing labels.
 
+### Locking a completed review locally
+
+Give each reviewer only their own blinded file and the label guide. Keep the original template in the run directory and save the completed copy there as `reviewer_a.submitted.csv` or `reviewer_b.submitted.csv`. Keep both files owner-only. Complete the label and rationale for every event. Confidence and uncertainty reason are optional.
+
+Run the intake command once per submitted review:
+
+```bash
+.venv/bin/python analysis/lock_category_review.py --directory "$RUN_DIR" --reviewer reviewer_a
+```
+
+The command checks the original template against the sample manifest and verifies membership, unchanged source evidence, and allowed review values. It writes an owner-only `reviewer_a.locked.csv` containing the exact submitted bytes and prints the sample manifest and lock checksums. Retain these checksums for the handoff. The command refuses to replace an existing lock. Sampler regeneration refuses to replace a run with a submitted or locked review.
+
+### Adjudicating and scoring a locked review
+
+Set `RUN_DIR` to the local review directory. Set `REVIEW_A_SHA` and `REVIEW_B_SHA` to the hashes recorded when the two submissions were locked.
+
+```bash
+.venv/bin/python analysis/adjudicate_category_review.py --directory "$RUN_DIR" \
+  --reviewer-a-sha256 "$REVIEW_A_SHA" --reviewer-b-sha256 "$REVIEW_B_SHA"
+```
+
+Give the adjudicator only `adjudication.csv` and the guide. The export includes both reviewers' labels and rationales for each required case. For substantive agreements, the seeded audit count rounds up to the next whole event. Cases involving `insufficient_evidence` are always included and are excluded from that audit denominator.
+
+Enter a final label and rationale for each exported case and save an owner-only copy as `adjudication.submitted.csv`. Freeze it before opening or scoring the prediction reference:
+
+```bash
+.venv/bin/python analysis/adjudicate_category_review.py --directory "$RUN_DIR" \
+  --reviewer-a-sha256 "$REVIEW_A_SHA" --reviewer-b-sha256 "$REVIEW_B_SHA" --freeze
+```
+
+Set `ADJUDICATION_SHA` to the hash printed by the freeze command. Score the frozen reference:
+
+```bash
+.venv/bin/python analysis/score_category_review.py --directory "$RUN_DIR" \
+  --reviewer-a-sha256 "$REVIEW_A_SHA" --reviewer-b-sha256 "$REVIEW_B_SHA" \
+  --adjudication-sha256 "$ADJUDICATION_SHA"
+```
+
+Use the aggregate `category_quality_report.json` and its checksum for independent review. The quality checks are one input to the approval decision. Keep the source frame and its coverage limits in the evidence record.
+
 ## Sampling design
 
 Sampling is without replacement at the event level. The generator must record the population size, selected size, and inclusion probability for every stratum. A sample pseudonym must be stable within one run but unlinkable across runs without the local secret salt.

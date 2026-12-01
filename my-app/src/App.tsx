@@ -12,6 +12,7 @@ const UserProfile = lazy(routeLoaders["/users"]);
 const FollowingPage = lazy(routeLoaders["/following"]);
 const LeaderboardPage = lazy(routeLoaders["/leaderboard"]);
 const DefinitionsPage = lazy(routeLoaders["/definitions"]);
+const ResearchCoveragePage = lazy(routeLoaders["/research-coverage"]);
 const AboutUsPage = lazy(routeLoaders["/about"]);
 
 function RouteFallback() {
@@ -55,6 +56,7 @@ export default function App() {
           />
 
           <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/research-coverage" element={<ResearchCoveragePage />} />
           <Route path="/definitions" element={<DefinitionsPage />} />
           <Route path="/about" element={<AboutUsPage />} />
           <Route path="/login" element={<LoginPage />} />

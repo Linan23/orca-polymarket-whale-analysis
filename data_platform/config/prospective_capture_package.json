@@ -1,0 +1,16 @@
+{
+  "files": {
+    "analysis/audit_calendar_trader_linkage.py": "8def20fa43e9c685f7b18aced81cdddf41c976a915d48b0f378ea85a79da7d97",
+    "analysis/backfill_verified_token_targets.py": "02fc8d731767748f1b4d5c997c39ac389719bf1e89803e17c02ce58838872d21",
+    "analysis/collect_calendar_recovery.py": "c809f37afe7be512ef083f899e436b1b79fa3f33d04ce99e6a1d4b6b2dca21bb",
+    "analysis/collect_crypto_coverage_extension.py": "a866fa2ae7ead4a4ce64d7e0f68960bd9200f08d8b9c3550373e0df003f3ab93",
+    "analysis/collect_targeted_calendar_cohort.py": "bdda3336e1c9579c5acb318cbfcedb521ade55393855d5e60ce278f5da28e78d",
+    "analysis/profile_calendar_evaluation_cohort.py": "9f9c52b4988d8c90d4d702323b8c677d29cc554a23dbce7e6cc2789fc075a348",
+    "analysis/profile_price_horizon_coverage.py": "6ab227cf1efdb53b6176d0687e37b496f9e762cc10f53d37ece9257ba52492ca",
+    "analysis/profile_verified_token_cohort.py": "baa1a6a1a4c8b76c5fd72e30ea4343473218317a394de58f1037361f2bd51d7c",
+    "analysis/prospective_capture_runtime.py": "47e2c1d1594a128d8b6985a826691ef7a8fe37f7583e41ab97f138f597818791",
+    "configs/categories.yaml": "73806a51cb728cd87af7251def74f03db1e717f434822ae9d681843c176a7a34",
+    "data_platform/services/research_categories.py": "526032fe79ce214ca4860b9e95ce7f000fa36b7497fb2a73c8a23d03cf8730e6"
+  },
+  "schema_version": 1
+}

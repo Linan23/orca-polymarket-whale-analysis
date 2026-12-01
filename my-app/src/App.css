@@ -3298,6 +3298,7 @@ a {
 
 .home-hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   margin-top: 34px;
 }
@@ -4546,9 +4547,11 @@ font-weight:700;
 }
 
 .about-panel-header h2 {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: clamp(2rem, 4vw, 3.5rem);
-  letter-spacing: -0.04em;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: #ffffff;
 }
 
@@ -4561,7 +4564,6 @@ font-weight:700;
 }
 
 .about-info-card {
-  min-height: 280px;
   padding: 28px;
   border-radius: 24px;
   background:
@@ -4572,16 +4574,8 @@ font-weight:700;
   flex-direction: column;
 }
 
-.about-info-card span {
-  color: #7fb2ff;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  margin-bottom: auto;
-}
-
 .about-info-card h3 {
-  margin: 70px 0 14px;
+  margin: 0 0 12px;
   font-size: 1.3rem;
   color: #ffffff;
 }
@@ -4592,7 +4586,7 @@ font-weight:700;
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* ===== CLIENT LIST ===== */
+/* ===== RESEARCH AUDIENCE ===== */
 
 .about-list {
   display: grid;
@@ -4601,20 +4595,13 @@ font-weight:700;
 
 .about-list-row {
   display: grid;
-  grid-template-columns: 80px 240px 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(145px, 0.8fr) minmax(0, 2fr);
+  gap: 24px;
   padding: 24px 28px;
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.08);
   align-items: start;
-}
-
-.about-list-row span {
-  color: #7fb2ff;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
 }
 
 .about-list-row h3 {
@@ -4632,7 +4619,7 @@ font-weight:700;
 /* ===== CREW ===== */
 
 .about-crew-section {
-  padding: 0 24px 120px;
+  padding: clamp(36px, 6vw, 80px) 24px clamp(64px, 9vw, 112px);
   display: flex;
   justify-content: center;
   background:
@@ -4644,52 +4631,45 @@ font-weight:700;
   width: min(1080px, 100%);
 }
 
+.about-crew-header {
+  margin-bottom: 24px;
+}
+
+.about-crew-header h2 {
+  letter-spacing: -0.01em;
+}
+
 .about-crew-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .about-crew-card {
-  min-height: 280px;
-  padding: 28px;
-  border-radius: 26px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03)),
-    rgba(12, 22, 40, 0.82);
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(160, 190, 255, 0.16);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.26);
-  display: flex;
-  flex-direction: column;
-}
-
-.about-crew-card.captain {
-  background:
-    radial-gradient(circle at top right, rgba(66, 211, 255, 0.2), transparent 34%),
-    linear-gradient(135deg, rgba(20, 52, 96, 0.96), rgba(8, 18, 38, 0.96));
-  border-color: rgba(127, 178, 255, 0.28);
-}
-
-.about-crew-card span {
-  color: #7fb2ff;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: auto;
+  text-align: center;
 }
 
 .about-crew-card h3 {
-  margin: 80px 0 14px;
-  font-size: 2rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: #ffffff;
-  letter-spacing: -0.04em;
 }
 
 .about-crew-card p {
-  margin: 0;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
+  max-width: 34ch;
+  margin: 10px auto 0;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: rgba(255, 255, 255, 0.76);
 }
 
 /* ===== RESPONSIVE ===== */
@@ -4711,11 +4691,6 @@ font-weight:700;
 
   .about-hero-dark {
     min-height: 60vh;
-  }
-
-  .about-info-card,
-  .about-crew-card {
-    min-height: 240px;
   }
 }
 

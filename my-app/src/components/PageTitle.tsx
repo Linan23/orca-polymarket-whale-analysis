@@ -5,6 +5,7 @@ function titleForPath(pathname: string) {
   if (pathname === "/") return "Home | Orca";
   if (pathname === "/following") return "Following | Orca";
   if (pathname === "/leaderboard") return "Leaderboard | Orca";
+  if (pathname === "/research-coverage") return "Research Coverage";
   if (pathname === "/definitions") return "Definitions | Orca";
   if (pathname === "/about") return "About | Orca";
   if (pathname === "/login") return "Sign In | Orca";

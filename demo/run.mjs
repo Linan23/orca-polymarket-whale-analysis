@@ -45,6 +45,7 @@ function startDashboard() {
     const manifest = {
       description: "Synthetic data for demonstration. Counts and release timestamp are illustrative.",
       dataset_version: "prospective_pooled_price_v1",
+      synthetic_demo: true,
       training_approved: false,
       split: "validation",
       release_utc: "2026-12-01T01:00:00Z",

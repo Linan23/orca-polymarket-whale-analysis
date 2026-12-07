@@ -31,9 +31,13 @@ function CoverageSummary({ coverage }: { coverage: ProspectiveCoverage }) {
       <header className="coverage-split-header">
         <div>
           <h2 id="coverage-split-title">{coverage.split === "validation" ? "Validation coverage" : "Holdout coverage"}</h2>
-          <p>
-            Release <time dateTime={coverage.release_utc}>{utcFormatter.format(new Date(coverage.release_utc))}</time>
-          </p>
+          {coverage.synthetic_demo ? (
+            <p>Synthetic data for demonstration</p>
+          ) : (
+            <p>
+              Release <time dateTime={coverage.release_utc}>{utcFormatter.format(new Date(coverage.release_utc))}</time>
+            </p>
+          )}
         </div>
         <p>{floor.toLocaleString()} labeled markets required per horizon</p>
       </header>

@@ -9,6 +9,7 @@ interface TargetCoverage {
 
 export interface ProspectiveCoverage {
   split: "validation" | "holdout";
+  synthetic_demo: boolean;
   release_utc: string;
   minimum_target_markets: number;
   target_coverage: Record<Horizon, TargetCoverage>;
@@ -59,6 +60,7 @@ export function parseProspectiveCoverage(value: unknown): ProspectiveCoverage | 
 
   return {
     split,
+    synthetic_demo: value.synthetic_demo === true,
     release_utc,
     minimum_target_markets,
     target_coverage: { "12h": twelveHour, "24h": twentyFourHour },

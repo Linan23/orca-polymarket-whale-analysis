@@ -12,6 +12,10 @@ The GitHub repository is the project deliverable. Analysis is implemented as det
 
 Orca is a Polymarket-focused analytics dashboard that tracks whale activity, trust-weighted trader behavior, market coverage, and ML-assisted 12h/24h probability forecasts. The project is built for handoff: code, jobs, configuration, and documentation are organized so a new developer can understand the system without relying on informal notes.
 
+## Reproduce the demo
+
+From a clean checkout, run `node demo/run.mjs`. The command opens the Research Coverage dashboard and generates synthetic manifests you can load in the browser. The [demo quick start](demo/README.md) lists the prerequisites, expected outputs, and a runnable no-change benchmark example.
+
 ## Project Workflow
 
 Work is coordinated through role-specific agents and reviewed through evidence gates:

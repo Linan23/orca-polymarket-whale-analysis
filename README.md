@@ -14,7 +14,7 @@ Orca is a Polymarket-focused analytics dashboard that tracks whale activity, tru
 
 ## Reproduce the demo
 
-From a clean checkout, run `node demo/run.mjs`. The command opens the Research Coverage dashboard and generates synthetic manifests you can load in the browser. The [demo quick start](demo/README.md) lists the prerequisites, expected outputs, and a runnable no-change benchmark example.
+From a clean checkout, run `node demo/run.mjs`. The command opens the Research Coverage dashboard with a synthetic example already loaded. The [demo quick start](demo/README.md) lists the prerequisites, expected outputs, and a runnable no-change benchmark example.
 
 ## Project Workflow
 

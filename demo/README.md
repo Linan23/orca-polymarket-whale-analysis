@@ -8,10 +8,10 @@ From the repository root, run:
 node demo/run.mjs
 ```
 
-The command prints the manifest directory and opens Research Coverage at [http://127.0.0.1:5173/research-coverage](http://127.0.0.1:5173/research-coverage). This walkthrough runs in the browser with synthetic data and requires no PostgreSQL, API credentials, or private artifacts.
+The command opens [Research Coverage with the first example loaded](http://127.0.0.1:5173/research-coverage?example=below-floor). This walkthrough runs in the browser with synthetic data and requires no PostgreSQL, API credentials, or private artifacts.
 
-1. Click **Load coverage manifest** and choose `data_platform/runtime/public-demo/synthetic-coverage-below-floor.json`. The 12-hour horizon has 28 labeled markets and clears the 20-market minimum. The 24-hour horizon has 17 and falls short.
-2. Load `synthetic-coverage-floor-met.json` from the same directory. The 24-hour count is now 23, and both horizons pass. The page shows **Model evaluation is pending**.
+1. The first example starts with 28 labeled markets at 12 hours and 17 at 24 hours. The 12-hour horizon clears the 20-market minimum.
+2. Click **Show both horizons passing**. The 24-hour count rises to 23, so both horizons pass. The page shows **Model evaluation is pending**.
 3. In a second terminal at the repository root, run the no-change example:
 
    ```sh
@@ -24,4 +24,4 @@ Stop the dashboard with `Ctrl+C`. If port 5173 is in use, set `ORCA_DEMO_PORT` t
 
 ## Research scope
 
-The synthetic manifests demonstrate data coverage. The example executes the fixed no-change rule for one synthetic observation. The project has yet to establish whether whale activity improves forecasts. For the full application with a database, follow [local setup](../docs/SETUP_LOCAL.md). For repository-level checks, run `bash scripts/verify_repository.sh`.
+The built-in synthetic examples demonstrate data coverage. Open the standard Research Coverage page without the example link to upload a manifest manually. The example executes the fixed no-change rule for one synthetic observation. The project has yet to establish whether whale activity improves forecasts. For the full application with a database, follow [local setup](../docs/SETUP_LOCAL.md). For repository-level checks, run `bash scripts/verify_repository.sh`.

@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import TopNavbar from "../homepage/TopNavbar";
 import {
   COVERAGE_HORIZONS,
@@ -8,6 +9,25 @@ import {
 import "./ResearchCoveragePage.css";
 
 const MAX_MANIFEST_BYTES = 1024 * 1024;
+
+function demoCoverage(conditions: number, rows: number): ProspectiveCoverage {
+  const floor = 20;
+  return {
+    split: "validation",
+    synthetic_demo: true,
+    release_utc: "2026-12-01T01:00:00Z",
+    minimum_target_markets: floor,
+    target_coverage: {
+      "12h": { conditions: 28, rows: 54, meets_floor: true },
+      "24h": { conditions, rows, meets_floor: conditions >= floor },
+    },
+  };
+}
+
+const DEMO_COVERAGE = {
+  "below-floor": demoCoverage(17, 31),
+  "floor-met": demoCoverage(23, 39),
+};
 
 type ImportState =
   | { status: "empty" | "loading" | "error" }
@@ -71,6 +91,11 @@ function CoverageSummary({ coverage }: { coverage: ProspectiveCoverage }) {
 export default function ResearchCoveragePage() {
   const chooser = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<ImportState>({ status: "empty" });
+  const [searchParams] = useSearchParams();
+  const example = searchParams.get("example");
+  const isDemo = example === "below-floor" || example === "floor-met";
+  const coverage = isDemo ? DEMO_COVERAGE[example] : state.status === "ready" ? state.coverage : null;
+
 
   async function loadManifest(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
@@ -99,34 +124,40 @@ export default function ResearchCoveragePage() {
             <h1>Research coverage</h1>
             <p>Prospective price data for the 12-hour and 24-hour evaluation horizons.</p>
           </div>
-          <div>
-            <input ref={chooser} type="file" accept=".json,application/json" onChange={(event) => void loadManifest(event)} hidden />
-            <button
-              type="button"
-              className="home-secondary-button"
-              disabled={state.status === "loading"}
-              onClick={() => chooser.current?.click()}
-            >
-              Load coverage manifest
-            </button>
-          </div>
+          {isDemo ? (
+            <Link className="home-secondary-button" to={example === "below-floor" ? "?example=floor-met" : "?example=below-floor"}>
+              {example === "below-floor" ? "Show both horizons passing" : "Show 24-hour coverage shortfall"}
+            </Link>
+          ) : (
+            <div>
+              <input ref={chooser} type="file" accept=".json,application/json" onChange={(event) => void loadManifest(event)} hidden />
+              <button
+                type="button"
+                className="home-secondary-button"
+                disabled={state.status === "loading"}
+                onClick={() => chooser.current?.click()}
+              >
+                Load coverage manifest
+              </button>
+            </div>
+          )}
         </header>
-        {state.status === "error" && (
+        {!isDemo && state.status === "error" && (
           <p className="status-panel error-panel" role="alert">
             Choose the aggregate JSON manifest from the prospective export. The file must be 1 MB or smaller.
           </p>
         )}
-        {state.status === "loading" && <p className="status-panel" role="status">Reading the selected manifest...</p>}
-        {state.status === "empty" && (
+        {!isDemo && state.status === "loading" && <p className="status-panel" role="status">Reading the selected manifest...</p>}
+        {!isDemo && state.status === "empty" && (
           <section className="status-panel" aria-labelledby="coverage-pending-title">
             <h2 id="coverage-pending-title">Evaluation pending</h2>
             <p>Load an exported coverage manifest to see labeled market counts and the coverage floor for each horizon.</p>
           </section>
         )}
-        {state.status === "ready" && (
+        {coverage && (
           <div aria-live="polite">
-            <CoverageSummary coverage={state.coverage} />
-            <p className="coverage-feasibility-note">These counts describe feasibility for the selected manifest. Model evaluation is pending.</p>
+            <CoverageSummary coverage={coverage} />
+            <p className="coverage-feasibility-note">These counts describe data coverage. Model evaluation is pending.</p>
           </div>
         )}
       </main>

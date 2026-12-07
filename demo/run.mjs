@@ -1,6 +1,4 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 
 const [mode, ...values] = process.argv.slice(2);
 
@@ -31,32 +29,10 @@ function startDashboard() {
     process.exitCode = 1;
     return;
   }
-  const fixtureDir = new URL("../data_platform/runtime/public-demo/", import.meta.url);
-  mkdirSync(fixtureDir, { recursive: true });
-  writeManifest("synthetic-coverage-below-floor.json", 17, 31);
-  writeManifest("synthetic-coverage-floor-met.json", 23, 39);
-  console.log("Synthetic manifests:", fileURLToPath(fixtureDir));
+  const demoPath = "/research-coverage?example=below-floor";
   runNpm(["ci", "--no-audit", "--no-fund"]);
-  console.log(`Research Coverage: http://127.0.0.1:${port}/research-coverage`);
-  runNpm(["run", "dev", "--", "--host", "127.0.0.1", "--port", String(port), "--strictPort", "--open", "/research-coverage"]);
-
-  function writeManifest(name, markets, rows) {
-    const floor = 20;
-    const manifest = {
-      description: "Synthetic data for demonstration. Counts and release timestamp are illustrative.",
-      dataset_version: "prospective_pooled_price_v1",
-      synthetic_demo: true,
-      training_approved: false,
-      split: "validation",
-      release_utc: "2026-12-01T01:00:00Z",
-      minimum_target_markets: floor,
-      target_coverage: {
-        "12h": { rows: 54, conditions: 28, meets_floor: true },
-        "24h": { rows, conditions: markets, meets_floor: markets >= floor },
-      },
-    };
-    writeFileSync(new URL(name, fixtureDir), JSON.stringify(manifest, null, 2) + "\n");
-  }
+  console.log(`Research Coverage: http://127.0.0.1:${port}${demoPath}`);
+  runNpm(["run", "dev", "--", "--host", "127.0.0.1", "--port", String(port), "--strictPort", "--open", demoPath]);
 }
 
 function runNpm(args) {

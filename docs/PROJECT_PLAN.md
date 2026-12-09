@@ -1,5 +1,7 @@
 # Project Plan
 
+The [current research questions and professor handoff](../README.md#research-questions) describe the price-only submission. The milestones below record the original whale-analysis plan. Whale activity remains future work for the submitted study.
+
 ## Outcome
 
 By December 5, 2026, the repository must provide a reproducible analysis of whether reliable-whale activity predicts Polymarket probability movement 12 and 24 hours later, together with a working local dashboard demonstration.

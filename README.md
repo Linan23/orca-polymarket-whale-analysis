@@ -1,16 +1,22 @@
-# Orca Polymarket Whale Analysis
+# Orca Polymarket Price Forecasting
 
 Authors: Anthony, Noah, and Uday
 
-This repository studies whether activity from historically reliable Polymarket whales adds predictive information about market-probability movement 12 and 24 hours later. It combines a reproducible analytics pipeline with a local dashboard demonstration. The project measures predictive association, not causation, and is not financial advice.
+Orca studies short-horizon Polymarket price forecasting for research and risk analysis.
 
-The primary research question is:
+## Research questions
 
-> Does trust-weighted whale activity improve 12-hour and 24-hour probability-movement forecasts beyond current price and ordinary market activity?
+**Primary.** Do Ridge regression or ARIMA(1,1,1) improve 12- and 24-hour Polymarket YES price forecasts over carrying the last observed price forward, when all three methods are evaluated on identical hourly cases?
 
-The GitHub repository is the project deliverable. Analysis is implemented as deterministic scripts, machine-readable experiment artifacts, generated reports, tests, and a local React/FastAPI demonstration; no notebook is required for this project.
+**Supporting.** How do the last eligible YES fill and its age perform as inputs in the original event-grouped, observed-fill study? The original chronology and the fresh hourly comparison use different observations, model settings, and evaluation windows.
 
-Orca is a Polymarket-focused analytics dashboard that tracks whale activity, trust-weighted trader behavior, market coverage, and ML-assisted 12h/24h probability forecasts. The project is built for handoff: code, jobs, configuration, and documentation are organized so a new developer can understand the system without relying on informal notes.
+**Future work.** Does trust-weighted whale activity add predictive value beyond current price and ordinary activity? Answering this question requires verifiable trader histories available at each cutoff and a separate evaluation.
+
+## Professor handoff
+
+Use the separately supplied submission archive. Its README explains how to run the notebook beside `evidence.json` offline and how to refetch the frozen public cohort and rerun the hourly comparison while the provider retains the required observations. The archive includes the protocol, code, and dependency pins. The notebook shows the verified aggregate results and runs a synthetic example. The course also requires the group video and a signed contribution statement.
+
+The repository retains the full React/FastAPI application and the earlier research workflow below. Running the submission notebook does not require a database or the application stack.
 
 ## Reproduce the demo
 

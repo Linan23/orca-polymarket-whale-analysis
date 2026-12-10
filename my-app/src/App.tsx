@@ -41,6 +41,9 @@ export default function App() {
     <>
       <PageTitle />
       <ScrollToTop />
+      {import.meta.env.VITE_DEMO_MODE === "true" && (
+        <p className="local-demo-banner">Local demo with synthetic market data</p>
+      )}
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

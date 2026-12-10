@@ -1,0 +1,96 @@
+.market-forecast-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.market-forecast-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.market-forecast-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.market-forecast-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.market-forecast-source {
+  color: #bae6fd;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.market-forecast-card dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.market-forecast-card dt,
+.market-forecast-card p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.market-forecast-card dd {
+  margin: 4px 0 0;
+  color: #f8fafc;
+  font-size: clamp(1.4rem, 3vw, 2.15rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.market-forecast-card p {
+  margin: 8px 0 0;
+}
+
+.market-forecast-card p:empty {
+  display: none;
+}
+
+.market-forecast-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.market-forecast-selection select {
+  padding: 6px 10px;
+  border: 1px solid #52627a;
+  border-radius: 8px;
+  color: #f8fafc;
+  background: #111b2f;
+  font: inherit;
+}
+
+.market-saved-diagnostics {
+  margin-top: 16px;
+}
+
+.market-saved-diagnostics > summary {
+  margin-bottom: 10px;
+  cursor: pointer;
+  color: #bae6fd;
+}
+
+@media (max-width: 720px) {
+  .market-forecast-cards {
+    grid-template-columns: 1fr;
+  }
+}

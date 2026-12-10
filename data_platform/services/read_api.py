@@ -1377,6 +1377,7 @@ def _latest_market_prediction_snapshot_payload(session: Session, market_slug: st
         if payload.get("predicted_delta_pts") is None:
             payload["predicted_delta_pts"] = float(row.predicted_delta_pts) if row.predicted_delta_pts is not None else 0.0
         payload["ml_market_prediction_snapshot_id"] = row.ml_market_prediction_snapshot_id
+        payload["model_prediction_available"] = row.predicted_future_odds_pct is not None
         payload["model_predicted_future_odds_pct"] = predicted_future_odds_pct
         payload["model_predicted_delta_pts"] = (
             float(row.predicted_delta_pts)
@@ -1573,9 +1574,8 @@ def _current_odds_baseline_windows(
     *,
     contract: MarketContract | None,
     market_slug: str,
-    anchor: dict[str, Any],
 ) -> dict[str, list[dict[str, Any]]]:
-    """Return flat 12h/24h fallback rows when no ML snapshot exists."""
+    """Return flat 12h/24h fallback rows from the contract quote."""
     if contract is None:
         return {"12h": [], "24h": []}
     observation_time = contract.updated_at or datetime.now(timezone.utc)
@@ -1626,13 +1626,7 @@ def _current_odds_baseline_windows(
                 "prediction_timeline_source": "current_market_contract_snapshot",
                 "prediction_status": "current_odds_baseline_available",
             }
-            windows[window_name].append(
-                _attach_entry_anchor_to_prediction_case(
-                    row,
-                    side_sequence=None,
-                    fallback_anchor=anchor,
-                )
-            )
+            windows[window_name].append(row)
     return windows
 
 
@@ -1688,16 +1682,19 @@ def _market_profile_ml_trend_payload(
                 fallback_anchor=anchor,
             )
             for row in rows or []
-            if isinstance(row, dict)
+            if isinstance(row, dict) and row.get("model_prediction_available") is not False
         ]
         windows[str(window_name)] = enriched_rows
 
+    saved_available = any(windows.get(window_name) for window_name in ("12h", "24h"))
+    baseline_windows = _current_odds_baseline_windows(contract=contract, market_slug=market_slug)
+    for window_name, baseline_rows in baseline_windows.items():
+        saved_sides = {_normalize_side_label(str(row.get("side_label") or "")) for row in windows[window_name]}
+        windows[window_name].extend(
+            row for row in baseline_rows if _normalize_side_label(row["side_label"]) not in saved_sides
+        )
     chart_available = any(windows.get(window_name) for window_name in ("12h", "24h"))
-    baseline_available = False
-    if not chart_available:
-        windows = _current_odds_baseline_windows(contract=contract, market_slug=market_slug, anchor=anchor)
-        baseline_available = any(windows.get(window_name) for window_name in ("12h", "24h"))
-        chart_available = baseline_available
+    baseline_only = chart_available and not saved_available
     windows = _apply_live_polymarket_prediction_overlay(windows, live_market=live_market)
     recent_12h_validation = _recent_prediction_validation_summary(
         session,
@@ -1706,12 +1703,12 @@ def _market_profile_ml_trend_payload(
         limit=12,
     )
     market_is_closed = bool(live_market.closed) if live_market is not None else bool(contract and contract.is_closed)
-    model_prediction_available = bool(local_prediction.get("model_prediction_available", chart_available))
+    model_prediction_available = bool(local_prediction.get("model_prediction_available", saved_available))
     base_prediction_status = str(local_prediction.get("prediction_status") or "")
     if market_is_closed and chart_available:
         model_prediction_available = False
         prediction_status = "market_closed_live_outcome"
-    elif baseline_available:
+    elif baseline_only:
         model_prediction_available = False
         prediction_status = "current_odds_baseline_available"
     elif chart_available and not model_prediction_available and base_prediction_status:
@@ -1731,7 +1728,7 @@ def _market_profile_ml_trend_payload(
         "reason": None if chart_available else local_prediction.get("reason"),
         "market_slug": str(market_slug or "").strip().casefold(),
         "production_use": False,
-        "local_backtest_only": False if baseline_available else bool(local_prediction.get("local_backtest_only", True)),
+        "local_backtest_only": False if baseline_only else bool(local_prediction.get("local_backtest_only", True)),
         "server_ready_shape": True,
         "model_prediction_available": model_prediction_available,
         "prediction_status": prediction_status,

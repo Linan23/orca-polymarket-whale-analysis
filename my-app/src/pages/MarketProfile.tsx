@@ -15,6 +15,8 @@ import {
 import { useApiData } from "../hooks/useApiData";
 import { formatTrustScorePercent } from "../lib/scoreFormatting";
 import { deriveUserIdentity, deriveWhaleTierLabel } from "../lib/userIdentity";
+import { isNoChangeBaseline } from "../lib/marketForecastSource";
+import MarketForecastCards from "./MarketForecastCards";
 
 const PREDICTION_WINDOWS = ["12h", "24h"] as const;
 
@@ -119,21 +121,6 @@ function predictionRank(item: MarketProfileMlPredictionCase) {
     (signalRank[item.direction_signal_tier] ?? 3) * 100 -
     Math.abs(item.predicted_delta_pts ?? 0)
   );
-}
-
-function primaryTrendCases(cases: MarketProfileMlPredictionCase[], preferredSideLabel?: string | null) {
-  const normalizedPreferred = normalizeSideLabel(preferredSideLabel);
-  const preferredCases = normalizedPreferred
-    ? cases.filter((item) => normalizeSideLabel(item.side_label) === normalizedPreferred)
-    : [];
-  if (preferredCases.length > 0) {
-    return preferredCases.sort((left, right) => windowHours(left.window) - windowHours(right.window));
-  }
-  const primary = [...cases].sort((left, right) => predictionRank(left) - predictionRank(right))[0];
-  if (!primary) return [];
-  return cases
-    .filter((item) => item.side_label === primary.side_label)
-    .sort((left, right) => windowHours(left.window) - windowHours(right.window));
 }
 
 function historicalValidationDescription(item: MarketProfileMlPredictionCase) {
@@ -1048,8 +1035,34 @@ function MarketMlPredictionTrendPanel({
   odds: number | null;
 }) {
   const trend = trendPayload ?? emptyMlTrend(marketSlug);
-  const cases = profileTrendCases(trend);
-  const primaryCases = primaryTrendCases(cases, trend?.primary_side_label ?? preferredSideLabel);
+  const cases = profileTrendCases(trend).filter(
+    (row) => row.market_slug?.trim().toLowerCase() === marketSlug.trim().toLowerCase(),
+  );
+  const outcomes = new Map<string, string>();
+  for (const label of [...(outcomeProbabilities ?? []).map((outcome) => outcome.label), ...cases.map((row) => row.side_label)]) {
+    const key = normalizeSideLabel(label);
+    if (key && !outcomes.has(key)) outcomes.set(key, label);
+  }
+  const preferred = normalizeSideLabel(trend.primary_side_label ?? preferredSideLabel);
+  const [chosenOutcome, setChosenOutcome] = useState<string>();
+  const selected = chosenOutcome && outcomes.has(chosenOutcome)
+    ? chosenOutcome
+    : outcomes.has(preferred) ? preferred : outcomes.keys().next().value;
+  const horizons = PREDICTION_WINDOWS.map((horizon) => ({
+    horizon,
+    row: cases.filter((row) => row.window === horizon && normalizeSideLabel(row.side_label) === selected)
+      .sort((left, right) =>
+        Number(isNoChangeBaseline(left)) - Number(isNoChangeBaseline(right)) || predictionRank(left) - predictionRank(right),
+      )[0],
+  }));
+  const savedCases = horizons.flatMap(({ row }) => row && !isNoChangeBaseline(row) ? [row] : []);
+  // This legacy whale-entry chart assumes a common anchor. Keep it for genuinely anchored saved rows.
+  const anchor = savedCases[0]?.whale_entry_time;
+  const anchorOdds = savedCases[0]?.whale_entry_odds_pct;
+  const showSavedDiagnostics = trend.live_polymarket_closed !== true && savedCases.length === 2 && Boolean(anchor)
+    && anchorOdds != null && savedCases.every((row) =>
+      row.whale_entry_time === anchor && row.whale_entry_odds_pct === anchorOdds && !isNoChangeBaseline(row),
+    );
   const [activeTab, setActiveTab] = useState<"trend" | "whales">("trend");
   const marketStatus =
     trend?.live_polymarket_closed === true ? "Closed" : trend?.live_polymarket_closed === false ? "Open" : "Status pending";
@@ -1061,11 +1074,11 @@ function MarketMlPredictionTrendPanel({
       <div className="card-header market-ml-header">
         <div>
           <p className="card-label">ML Trend</p>
-          <h2>{activeTab === "whales" ? "Top Market Whales" : "Whale-Based Forecast"}</h2>
+          <h2>{activeTab === "whales" ? "Top Market Whales" : "12- and 24-hour market forecasts"}</h2>
           <p className="card-subtext">
             {activeTab === "whales"
               ? "Top 5 whales active in this market, ranked by latest trust score."
-              : "Shows how whale activity may move market probability over the next 12 and 24 hours."}
+              : "Forecast source and evidence for the selected market outcome."}
           </p>
         </div>
         <div className="market-ml-actions">
@@ -1101,30 +1114,39 @@ function MarketMlPredictionTrendPanel({
         <div className="market-ml-empty">Loading prediction trend...</div>
       ) : error ? (
         <div className="market-ml-empty">Unable to load prediction trend: {error}</div>
-      ) : cases.length === 0 ? (
-        <div className="market-ml-empty">
-          <strong>No 12h/24h ML prediction snapshot for this market yet.</strong>
-          <span>{formatLabel(trend?.prediction_status ?? trend?.reason ?? "market_not_in_ml_prediction_snapshot")}</span>
-        </div>
       ) : (
         <>
-          <div className="market-ml-chart-layout">
-            <div>
-              <h3>Whale-driven market forecast</h3>
-              <CurrentMarketProbabilityPanel outcomes={outcomeProbabilities} price={price} odds={odds} />
-              <WhaleLeanPanel cases={cases} />
-              <MarketPredictionOutcomeSummary cases={primaryCases} />
-            </div>
-            <div className="market-ml-chart-panel">
-              <MarketPredictionTrendChart
-                cases={primaryCases}
-                allCases={cases}
-                marketWhaleCount={marketWhaleCount}
-                marketTrustedWhaleCount={marketTrustedWhaleCount}
-              />
-              <MarketPredictionValidationSummary summary={trend?.recent_12h_validation} />
-            </div>
-          </div>
+          {outcomes.size > 1 ? (
+            <label className="market-forecast-selection">
+              Outcome
+              <select value={selected} onChange={(event) => setChosenOutcome(event.target.value)}>
+                {[...outcomes].map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+            </label>
+          ) : selected && (
+            <p className="market-forecast-selection">Outcome: {outcomes.get(selected)}</p>
+          )}
+          <MarketForecastCards horizons={horizons} trend={trend} />
+          {showSavedDiagnostics && (
+            <details className="market-saved-diagnostics">
+              <summary>Saved forecast diagnostics</summary>
+              <div className="market-ml-chart-layout">
+                <div>
+                  <CurrentMarketProbabilityPanel outcomes={outcomeProbabilities} price={price} odds={odds} />
+                  <WhaleLeanPanel cases={savedCases} />
+                  <MarketPredictionOutcomeSummary cases={savedCases} />
+                </div>
+                <div className="market-ml-chart-panel">
+                  <MarketPredictionTrendChart
+                    cases={savedCases}
+                    marketWhaleCount={marketWhaleCount}
+                    marketTrustedWhaleCount={marketTrustedWhaleCount}
+                  />
+                  <MarketPredictionValidationSummary summary={trend.recent_12h_validation} />
+                </div>
+              </div>
+            </details>
+          )}
         </>
       )}
     </section>
@@ -1134,6 +1156,10 @@ function MarketMlPredictionTrendPanel({
 export default function MarketProfile() {
   const { marketId } = useParams();
   const marketSlug = marketId ?? "";
+  return <MarketProfileForSlug key={marketSlug} marketSlug={marketSlug} />;
+}
+
+function MarketProfileForSlug({ marketSlug }: { marketSlug: string }) {
   const { isMarketFollowed, toggleMarket } = useWatchlist();
   const initialMarketFull = useMemo(
     () => (marketSlug ? getCachedMarketProfileFull(marketSlug, 5) : null),

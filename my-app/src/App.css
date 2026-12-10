@@ -3365,6 +3365,13 @@ a {
   color: white;
 }
 
+.home-snapshot-status {
+  margin: 8px 0 0;
+  color: #b8c7e2;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 /* make homepage sections feel more spacious */
 .page-home .tweet-gallery,
 .page-home .homepage-summary,
@@ -5850,4 +5857,13 @@ font-weight:700;
   font-weight: 800;
 
   color: #f5f7fb;
+}
+
+.local-demo-banner {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  background: #182842;
+  color: #edf4ff;
+  text-align: center;
+  font-size: 0.875rem;
 }

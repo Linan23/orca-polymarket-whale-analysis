@@ -8,6 +8,8 @@ from typing import Any
 
 import httpx
 
+from data_platform.settings import get_settings
+
 
 GAMMA_MARKETS_URL = "https://gamma-api.polymarket.com/markets"
 REQUEST_TIMEOUT_SECONDS = 5.0
@@ -81,7 +83,7 @@ def fetch_live_polymarket_market_by_slug(slug: str) -> LivePolymarketMarket | No
     database snapshots instead of failing the whole endpoint.
     """
     normalized_slug = str(slug or "").strip()
-    if not normalized_slug:
+    if not normalized_slug or get_settings().app_env == "demo":
         return None
 
     try:

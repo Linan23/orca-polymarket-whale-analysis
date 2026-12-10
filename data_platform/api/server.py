@@ -461,6 +461,8 @@ def _social_feed_unavailable(reason: str) -> dict[str, object]:
 
 def _latest_polymarket_tweets(limit: int) -> dict[str, object]:
     """Return latest @Polymarket tweets using the X API when credentials are configured."""
+    if settings.app_env == "demo":
+        return _social_feed_unavailable("local_demo")
     bearer_token = _x_bearer_token()
     if not bearer_token:
         return _social_feed_unavailable("missing_x_bearer_token")

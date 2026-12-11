@@ -8,7 +8,7 @@ Open a terminal in this source folder, which contains `compose.demo.yaml`, and r
 docker compose -f compose.demo.yaml up --build --wait
 ```
 
-Open [Orca](http://localhost:8080). Go to **Leaderboard → Markets**, search for **Harbor City**, open the result, and scroll to **12- and 24-hour market forecasts**. The synthetic market appears in the normal Orca Market Profile. Both forecasts carry forward the 68% YES quote. Switching to NO carries forward 32%. The UI labels the example as synthetic.
+Open [Orca](http://localhost:8080). Go to **Leaderboard → Market Leaderboard**, search for **Harbor City**, open the result, and scroll to **12- and 24-hour market forecasts**. The synthetic market appears in the normal Orca Market Profile. Both forecasts carry forward the 68% YES quote. Switching to NO carries forward 32%. The UI labels the example as synthetic.
 
 - [Database health](http://localhost:8080/health) should return `{"status":"ok","database":"ok"}`.
 - [Market profile](http://localhost:8080/markets/orca-demo-harbor-shuttle) opens the sample directly.

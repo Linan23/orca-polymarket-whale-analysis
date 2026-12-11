@@ -16,11 +16,11 @@ Orca studies short-horizon Polymarket price forecasting for research and risk an
 
 **Run the dashboard with PostgreSQL.** Install Docker with Compose, then run `docker compose -f compose.demo.yaml up --build --wait` from this repository. Open [localhost:8080](http://localhost:8080). The installer migrates and seeds an isolated database with a labeled synthetic market. See the [setup guide](docs/PROFESSOR_SETUP.md) for the Leaderboard and 12-/24-hour forecast walkthrough.
 
-Use the separately supplied submission archive. Its README explains how to open the self-contained notebook offline and how to refetch the frozen public cohort and rerun the hourly comparison while the provider retains the required observations. The archive includes the protocol, code, and dependency pins. The notebook shows the verified aggregate results and runs a synthetic example. The course also requires the group video and a signed contribution statement.
+Open the separately submitted `Orca_Colab_Demo.ipynb` in Colab and choose **Runtime → Run all**. The notebook runs a synthetic example and displays the verified results. The optional public-data refit starts disabled. The separate reproduction ZIP contains the research evidence, protocol, replay code, pinned dependencies, and dashboard installer. Its README explains how to refetch the frozen hourly cohort while the provider retains the required observations.
 
 The repository retains the full React/FastAPI application and the earlier research workflow below. Running the submission notebook does not require a database or the application stack.
 
-## Reproduce the demo
+## Research Coverage tutorial
 
 From a clean checkout, run `node demo/run.mjs`. The command opens the Research Coverage dashboard with a synthetic example already loaded. The [demo quick start](demo/README.md) lists the prerequisites, expected outputs, and a runnable no-change benchmark example.
 
